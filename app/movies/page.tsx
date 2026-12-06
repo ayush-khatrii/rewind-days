@@ -10,7 +10,6 @@ import {
   RiArrowRightSLine,
   RiCloseLine,
   RiCalendarLine,
-  RiHeartLine,
   RiStarFill,
   RiArrowRightSLine as RiArrowRightSLineIcon,
 } from "@remixicon/react";
@@ -563,7 +562,6 @@ function MovieResults() {
   const initialYear =
     searchParams.get("primary_release_year") || searchParams.get("year") || "2002";
   const [page, setPage] = useState(() => Number(searchParams.get("page") || "1"));
-  const [favorites, setFavorites] = useState<number[]>([]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
   const [filters, setFilters] = useState<FilterValues>(() =>
@@ -704,24 +702,6 @@ function MovieResults() {
                         {movie.title}
                       </div>
                     )}
-                    <button
-                      className={
-                        favorites.includes(movie.id)
-                          ? "absolute right-2 top-2 z-10 grid size-8 place-items-center rounded-full bg-white text-primary"
-                          : "absolute right-2 top-2 z-10 grid size-8 place-items-center rounded-full bg-[#f7f0e5] text-[#2a241e]"
-                      }
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setFavorites((old) =>
-                          old.includes(movie.id)
-                            ? old.filter((id) => id !== movie.id)
-                            : [...old, movie.id],
-                        );
-                      }}
-                      aria-label={`Save ${movie.title}`}
-                    >
-                      <RiHeartLine size={16} />
-                    </button>
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
                   </div>
                   <div className="pt-3">

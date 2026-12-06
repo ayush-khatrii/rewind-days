@@ -15,6 +15,8 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  manifest: "/manifest.webmanifest",
+  icons: { apple: "/rd-192.png" },
   title: "RewindDays | Your cinema time machine",
   description: "Rediscover Indian cinema by the year it was released.",
 };

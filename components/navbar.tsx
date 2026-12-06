@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DownloadApp } from "./download-app";
 import { usePathname } from "next/navigation";
 import { RiMenuLine, RiArrowLeftLine, RiFilmLine } from "@remixicon/react";
 
@@ -26,6 +27,7 @@ export function Navbar() {
 
         {/* Right Side Navigation Actions */}
         <div className="flex items-center gap-3 sm:gap-6">
+          <DownloadApp />
           {isMoviesListPage ? (
             <>
               <button
